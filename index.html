@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIRONA - Arte en el Cielo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Paleta y fuentes */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0d1a2e; /* Azul oscuro base */
+            color: #f0f0f0;
+        }
+        /* ---- Menú Overlay ---- */
+        .menu-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(13, 26, 46, 0.95); backdrop-filter: blur(10px);
+            z-index: 99; display: flex; justify-content: center; align-items: center; flex-direction: column;
+            transform: translateY(-100%); transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+        }
+        .menu-overlay.open { transform: translateY(0); }
+        .menu-overlay a {
+            font-size: 2.5rem; color: white; margin: 1rem 0; font-weight: bold;
+            transition: color 0.3s, transform 0.3s;
+        }
+        .menu-overlay a:hover { color: #f59e0b; transform: scale(1.1); }
+        
+        /* ---- NUEVOS ESTILOS PARA SERVICIOS EN ZIG-ZAG ---- */
+        .service-card {
+            display: flex;
+            flex-direction: column; /* Apilado en móvil por defecto */
+            background-color: #1a2a4c;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease-out;
+        }
+        .service-card:hover { transform: translateY(-10px); }
+        .service-image-container { width: 100%; height: 250px; flex-shrink: 0; }
+        .service-image { width: 100%; height: 100%; object-fit: cover; }
+        .service-text-container { padding: 2rem; }
+        .service-title { font-size: 2rem; font-weight: 900; color: #f59e0b; margin-bottom: 1rem; }
+        .service-description { font-size: 1.125rem; color: #cbd5e1; }
+        
+        /* Media Query para pantallas más grandes (desktop) */
+        @media (min-width: 768px) {
+            .service-card { flex-direction: row; }
+            .service-image-container { width: 50%; height: auto; }
+            .service-text-container { width: 50%; }
+            .service-title { font-size: 2.5rem; }
+        }
+
+        /* Animación de entrada para las tarjetas */
+        .fade-in-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="overflow-x-hidden">
+
+    <header class="fixed top-0 left-0 w-full p-6 flex justify-between items-center z-[100]">
+        <img src="image_bd5fe4.png" alt="Logo Pirona" class="h-12">
+        <button id="menu-toggle" class="text-white">
+            <i class="fas fa-bars fa-2x"></i>
+        </button>
+    </header>
+    <div id="menu-overlay" class="menu-overlay">
+        <button id="menu-close" class="absolute top-8 right-8 text-white">
+            <i class="fas fa-times fa-3x"></i>
+        </button>
+        <a href="#inicio" class="menu-link">Inicio</a>
+        <a href="#servicios" class="menu-link">Servicios</a>
+        <a href="#galeria" class="menu-link">Galería</a>
+        <a href="catalogo.html" class="menu-link">Catálogo</a>
+        <a href="#contacto" class="menu-link">Contacto</a>
+    </div>
+
+    <section id="inicio" class="min-h-screen flex items-center relative container mx-auto px-6 pt-32 pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div>
+                <h1 class="text-5xl md:text-8xl font-black uppercase leading-none">
+                    Hacemos <span class="text-orange-500">Magia</span> con Fuego
+                </h1>
+                <p class="mt-6 text-xl text-slate-300 max-w-lg">
+                    Transformamos celebraciones en espectáculos legendarios. Cada evento es un lienzo, el cielo es nuestro escenario.
+                </p>
+                <a href="#contacto" class="mt-8 inline-block bg-orange-500 text-white font-bold py-4 px-10 rounded-full text-lg hover:bg-orange-600 transition-transform transform hover:scale-105 duration-300">
+                    Cotiza Tu Espectáculo
+                </a>
+            </div>
+            <div class="relative h-full hidden lg:block">
+                 <img src="image_bd63a2.jpg" class="absolute top-0 right-0 w-[500px] h-auto rounded-xl shadow-2xl transform rotate-3">
+                 <img src="image_bd6385.jpg" class="absolute bottom-0 right-20 w-[300px] h-auto rounded-xl shadow-2xl transform -rotate-6">
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="py-20 md:py-32">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 md:mb-24">
+                <h2 class="text-5xl font-bold">Servicios de Alto Impacto</h2>
+                <p class="mt-4 text-xl text-slate-300 max-w-2xl mx-auto">Diseñamos experiencias únicas para cada ocasión.</p>
+            </div>
+            
+            <div class="space-y-16 md:space-y-24">
+                <div class="md:flex justify-start fade-in-on-scroll">
+                    <div class="service-card w-full md:w-5/6 lg:w-4/5">
+                        <div class="service-image-container">
+                            <img src="image_bd63c4.jpg" alt="Castillo Pirotécnico" class="service-image">
+                        </div>
+                        <div class="service-text-container">
+                            <h3 class="service-title">Castillos</h3>
+                            <p class="service-description">Tradición y majestuosidad en estructuras que cuentan historias de luz y sonido para ferias y fiestas patronales.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:flex justify-end fade-in-on-scroll">
+                    <div class="service-card w-full md:w-5/6 lg:w-4/5 md:flex-row-reverse">
+                        <div class="service-image-container">
+                            <img src="image_bd6385.jpg" alt="Show Piromusical" class="service-image">
+                        </div>
+                        <div class="service-text-container">
+                            <h3 class="service-title">Piromusicales</h3>
+                            <p class="service-description">Una sinfonía visual donde cada explosión de color sigue el ritmo exacto de la música, creando una experiencia inmersiva.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:flex justify-start fade-in-on-scroll">
+                    <div class="service-card w-full md:w-5/6 lg:w-4/5">
+                        <div class="service-image-container">
+                            <img src="image_bd63a2.jpg" alt="Efectos Especiales de Pirotecnia" class="service-image">
+                        </div>
+                        <div class="service-text-container">
+                            <h3 class="service-title">Efectos Especiales</h3>
+                            <p class="service-description">Chispas, humo, fuentes y cascadas de luz para producciones y eventos que requieren un toque de alto impacto.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="py-20 container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-5xl font-bold">Nuestro Arte en Acción</h2>
+        </div>
+        <div class="columns-2 md:columns-3 gap-4 space-y-4">
+             <img class="rounded-lg shadow-md break-inside-avoid" src="image_bd63a2.jpg">
+             <img class="rounded-lg shadow-md break-inside-avoid" src="image_bd6385.jpg">
+             <img class="rounded-lg shadow-md break-inside-avoid" src="image_bd63c4.jpg">
+             <img class="rounded-lg shadow-md break-inside-avoid" src="https://via.placeholder.com/400x600?text=Pirona+Show">
+             <img class="rounded-lg shadow-md break-inside-avoid" src="https://via.placeholder.com/400x300?text=Pirona+Evento">
+             <img class="rounded-lg shadow-md break-inside-avoid" src="image_bd63a2.jpg">
+        </div>
+    </section>
+
+    <section id="contacto" class="min-h-screen flex items-center justify-center text-center bg-black bg-opacity-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-6xl md:text-9xl font-black uppercase text-white leading-none">
+                Hablemos de tu evento
+            </h2>
+            <p class="text-2xl text-orange-500 font-bold mt-4">Estamos listos para encender la noche.</p>
+            <div class="mt-12">
+                <a href="https://wa.me/5218662362913?text=Hola,%20quiero%20cotizar%20un%20show%20pirotécnico%20inolvidable." target="_blank" class="text-3xl md:text-5xl font-bold text-white hover:text-orange-500 transition-colors">
+                   <i class="fab fa-whatsapp"></i> 866 236 2913
+                </a>
+            </div>
+             <div class="mt-6">
+                <a href="mailto:contacto@pirona.com.mx" class="text-2xl md:text-3xl font-light text-slate-300 hover:text-orange-500 transition-colors">
+                   contacto@pirona.com.mx
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="text-center p-6 text-slate-400">
+        <p>PIRONA © 2025 - Creadores de Espectáculos Pirotécnicos.</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

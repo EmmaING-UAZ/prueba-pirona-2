@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - PIRONA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+         body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0d1a2e; /* Azul oscuro base */
+            color: #f0f0f0;
+        }
+        .menu-overlay { /* Estilos del menú */ }
+    </style>
+</head>
+<body>
+    <main class="py-32 container mx-auto px-6">
+        <div class="text-left mb-16">
+            <h1 class="text-5xl md:text-7xl font-black uppercase">
+                Juguetería <span class="text-orange-500">Pirotécnica</span>
+            </h1>
+            <p class="mt-4 text-xl text-slate-300 max-w-2xl">La chispa de la diversión para tus celebraciones personales. Consulta por precios de mayoreo.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+            <div class="group">
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://via.placeholder.com/400x300/FFA500/000000?text=Abejorro" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <h3 class="text-3xl font-bold mt-4">Abejorro</h3>
+                <p class="text-slate-400 mt-2">Pequeños voladores que ascienden con un zumbido característico y una estela de luz brillante.</p>
+            </div>
+            <div class="group">
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://via.placeholder.com/400x300/00FF00/000000?text=Escupidor" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <h3 class="text-3xl font-bold mt-4">Escupidores</h3>
+                <p class="text-slate-400 mt-2">Fuentes de chispas de colores que crean un mini-espectáculo estático, seguro y vistoso.</p>
+            </div>
+            <div class="group">
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://via.placeholder.com/400x300/FF0000/FFFFFF?text=Palomitas" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <h3 class="text-3xl font-bold mt-4">Palomitas</h3>
+                <p class="text-slate-400 mt-2">Diversión clásica asegurada. Pequeños chasquidos que se activan al contacto con el suelo.</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
